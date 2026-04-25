@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PawsLink 7-Screen Complete Wireframe</title>
+    <style>
+        /* Main Layout: Horizontal Flexbox */
+        body { 
+            display: flex; 
+            flex-direction: row; 
+            justify-content: flex-start; 
+            align-items: flex-start;
+            gap: 30px; 
+            background-color: #f0f0f0; 
+            padding: 40px; 
+            font-family: sans-serif; 
+            overflow-x: auto; 
+        }
+        
+        /* Shared Phone Container Styles */
+        .phone { width: 300px; height: 600px; background: white; border: 8px solid #333; border-radius: 30px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 10px 20px rgba(0,0,0,0.2); flex-shrink: 0; }
+        .header { padding: 15px; text-align: center; font-weight: bold; border-bottom: 2px solid #ccc; font-size: 15px; }
+        
+        /* RBAC Header Colors (Grayscale) */
+        .header.public { background: #e0e0e0; color: #333;}
+        .header.vet { background: #666; color: white; border-bottom: none; }
+        .header.admin { background: #333; color: white; border-bottom: none; }
+        
+        .content { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; gap: 15px; overflow-y: auto; }
+        .page-title { text-align: center; font-weight: bold; font-size: 15px; color: #222; margin: 0 0 5px 0; border-bottom: 1px dashed #ccc; padding-bottom: 8px; }
+        
+        /* Dashboard Specifics */
+        .dash-card { background: #f9f9f9; border: 2px solid #ddd; padding: 15px; border-radius: 10px; text-align: center; font-weight: bold; color: #333; cursor: pointer; }
+        .dash-card small { display: block; font-weight: normal; color: #777; font-size: 12px; margin-top: 5px; }
+        
+        /* Scanner Specifics */
+        .camera-box { flex-grow: 1; background: #ddd; border: 2px dashed #888; border-radius: 10px; display: flex; align-items: center; justify-content: center; text-align: center; color: #555; padding: 20px;}
+        .btn-scan { background: #333; color: white; padding: 15px; text-align: center; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        
+        /* Slider Specifics */
+        .slider-group { display: flex; flex-direction: column; gap: 5px; }
+        .slider-group label { font-size: 14px; font-weight: bold; color: #333; }
+        .labels { display: flex; justify-content: space-between; font-size: 10px; color: #666; }
+        input[type=range] { width: 100%; accent-color: #555; }
+
+        /* Scan & Algorithm Result Specifics */
+        .alert-banner { background: #e0e0e0; padding: 10px; text-align: center; font-size: 12px; font-weight: bold; border-radius: 5px; border-left: 4px solid #555; }
+        .alert-banner.public-alert { border-left-color: #888; background: #eee; }
+        .alert-banner.success-alert { border-left-color: #555; background: #e8e8e8; }
+        
+        .data-group { border: 1px solid #ccc; padding: 10px; border-radius: 8px; font-size: 13px; }
+        .data-group strong { display: block; margin-bottom: 5px; color: #222; font-size: 14px; border-bottom: 1px solid #ddd; padding-bottom: 3px;}
+        .data-row { display: flex; justify-content: space-between; margin-bottom: 3px; color: #555;}
+        
+        .btn-update { background: #666; color: white; padding: 10px; text-align: center; border-radius: 5px; font-weight: bold; font-size: 12px; margin-top: 5px; cursor: pointer; }
+        .btn-log { background: transparent; color: #333; border: 2px solid #333; padding: 10px; text-align: center; border-radius: 5px; font-weight: bold; font-size: 12px; margin-top: 5px; cursor: pointer; }
+        .masked-text { color: #888; font-style: italic; }
+        .match-badge { position: absolute; top: -10px; right: 10px; background: #333; color: white; padding: 3px 8px; border-radius: 10px; font-size: 11px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="phone">
+        <div class="content">
+            <div class="page-title" style="margin-top: 10px;">Main Dashboard</div>
+            <p style="text-align: center; font-size: 13px; color: #666; margin: 0 0 10px 0;">Welcome, Pet Owner!</p>
+            <div class="dash-card">📷 QR / NFC Scanner<small>Identify a stray or verify records</small></div>
+            <div class="dash-card">🐾 Adoption Bridge<small>Find your perfect pet match</small></div>
+            <div class="dash-card">🏥 My Registered Pets<small>View EMRs and Vax Dates</small></div>
+            <div class="dash-card">📖 Community Welfare<small>Bite management & ordinances</small></div>
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="content">
+            <div class="page-title" style="margin-top: 10px;">Adoption Profile</div>
+            <div class="slider-group">
+                <label>Activity Level</label>
+                <input type="range" min="1" max="5" value="3">
+                <div class="labels"><span>1 (Sedentary)</span><span>5 (Active)</span></div>
+            </div>
+            <div class="slider-group">
+                <label>Noise Tolerance</label>
+                <input type="range" min="1" max="5" value="2">
+                <div class="labels"><span>1 (Quiet)</span><span>5 (Loud)</span></div>
+            </div>
+            <div class="slider-group">
+                <label>Maintenance & Time</label>
+                <input type="range" min="1" max="5" value="4">
+                <div class="labels"><span>1 (Busy)</span><span>5 (Free)</span></div>
+            </div>
+            <div class="slider-group">
+                <label>Space Requirement</label>
+                <input type="range" min="1" max="5" value="3">
+                <div class="labels"><span>1 (Apt)</span><span>5 (Yard)</span></div>
+            </div>
+            <div class="btn-scan" style="margin-top: auto;">FIND MATCHES</div>
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="content">
+            <div class="page-title" style="margin-top: 10px;">Top Matches</div>
+            <div class="alert-banner success-alert">
+                Algorithm Complete<br>Ranked by Cosine Similarity
+            </div>
+            
+            <div class="data-group" style="border: 2px solid #555; position: relative;">
+                <span class="match-badge">94% MATCH</span>
+                <strong>Bella (Aspin Mix)</strong>
+                <div class="data-row"><span>Energy:</span> <span>3/5 (Moderate)</span></div>
+                <div class="data-row"><span>Space:</span> <span>3/5 (Apt. Friendly)</span></div>
+                <div class="btn-scan" style="padding: 8px; font-size: 11px; margin-top: 8px;">VIEW PROFILE</div>
+            </div>
+
+            <div class="data-group" style="position: relative;">
+                <span class="match-badge" style="background: #888;">78% MATCH</span>
+                <strong>Max (Shih Tzu)</strong>
+                <div class="data-row"><span>Energy:</span> <span>2/5 (Low)</span></div>
+                <div class="data-row"><span>Space:</span> <span>2/5 (Small)</span></div>
+                <div class="btn-scan" style="padding: 8px; font-size: 11px; margin-top: 8px; background: #888;">VIEW PROFILE</div>
+            </div>
+             <p style="font-size: 11px; color: #888; text-align: center; margin-top: auto;">Results filtered based on your lifestyle vectors.</p>
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="content">
+            <div class="page-title" style="margin-top: 10px;">QR / NFC Scanner</div>
+            <p style="text-align: center; font-size: 13px; color: #666; margin: 0;">Align Frame to Scan</p>
+            <div class="camera-box">[ CAMERA VIEWPORT ]<br><br>Scanning QR or NFC Tag...</div>
+            <div class="btn-scan">SCAN TAG</div>
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="header public">Civilian / Owner Portal</div>
+        <div class="content">
+            <div class="page-title">Scan Result</div>
+            <div class="alert-banner public-alert">SCAN SUCCESSFUL<br>Tier 1 Read-Only Profile</div>
+            <div class="data-group">
+                <strong>Public Biodata</strong>
+                <div class="data-row"><span>Pet ID:</span> <span>#PL-8892</span></div>
+                <div class="data-row"><span>Name:</span> <span>Bantay</span></div>
+                <div class="data-row"><span>Owner:</span> <span class="masked-text">J. D***</span></div>
+                <div class="data-row"><span>Contact:</span> <span class="masked-text">0917-***-****</span></div>
+            </div>
+            <div class="data-group">
+                <strong>Health Status</strong>
+                <div class="data-row"><span>Rabies Vax:</span> <span style="font-weight: bold;">EXPIRED</span></div>
+                <p style="font-size: 11px; color: #888; margin-top: 5px; text-align: center;">Detailed EMR hidden for privacy.</p>
+            </div>
+            <div class="btn-scan" style="margin-top: auto; font-size: 12px; padding: 10px;">REPORT AS STRAY / LOST</div>
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="header vet">Veterinary Portal</div>
+        <div class="content">
+            <div class="page-title">Scan Result</div>
+            <div class="alert-banner">SCAN SUCCESSFUL<br>Tier 2 Access Granted</div>
+            <div class="data-group">
+                <strong>Registered Biodata</strong>
+                <div class="data-row"><span>Pet ID:</span> <span>#PL-8892</span></div>
+                <div class="data-row"><span>Name:</span> <span>Bantay</span></div>
+                <div class="data-row"><span>Owner:</span> <span>J. Dela Cruz</span></div>
+                <div class="data-row"><span>Contact:</span> <span>0917-XXX-XXXX</span></div>
+            </div>
+            <div class="data-group">
+                <strong>Medical Records (EMR)</strong>
+                <div class="data-row"><span>Rabies Vax:</span> <span style="font-weight: bold;">EXPIRED</span></div>
+                <div class="data-row"><span>Last Dose:</span> <span>Oct 12, 2024</span></div>
+                <div class="btn-update">+ LOG NEW VACCINATION</div>
+            </div>
+            <div class="data-group">
+                <strong>IoT Scan Tracking</strong>
+                <p style="font-size: 11px; color: #888; text-align: center; margin: 10px 0;">Geolocation Audit Trail is restricted to Tier 3 CAVD Administrators.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="phone">
+        <div class="header admin">CAVD Admin Portal</div>
+        <div class="content">
+            <div class="page-title">Scan Result</div>
+            <div class="alert-banner">SCAN SUCCESSFUL<br>Tier 3 Access Granted</div>
+            <div class="data-group">
+                <strong>Registered Biodata</strong>
+                <div class="data-row"><span>Pet ID:</span> <span>#PL-8892</span></div>
+                <div class="data-row"><span>Name:</span> <span>Bantay</span></div>
+                <div class="data-row"><span>Owner:</span> <span>J. Dela Cruz</span></div>
+                <div class="data-row"><span>Contact:</span> <span>0917-XXX-XXXX</span></div>
+            </div>
+            <div class="data-group">
+                <strong>Medical Records (EMR)</strong>
+                <div class="data-row"><span>Rabies Vax:</span> <span style="font-weight: bold;">EXPIRED</span></div>
+                <div class="data-row"><span>Last Dose:</span> <span>Oct 12, 2024</span></div>
+                <div class="btn-update">+ LOG NEW VACCINATION</div>
+            </div>
+            <div class="data-group">
+                <strong>IoT Scan Tracking</strong>
+                <div class="data-row"><span>Last Seen:</span> <span>Ampayon</span></div>
+                <div class="data-row"><span>Time:</span> <span>Just Now</span></div>
+                <div class="btn-log">VIEW GPS AUDIT TRAIL</div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+</html>

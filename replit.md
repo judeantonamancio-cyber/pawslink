@@ -25,3 +25,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+- **PawsLink** (`artifacts/pawslink`) — React + Vite web app. A pet welfare app for Butuan City's CAVD with 6 pages: Dashboard, QR/NFC Scanner, Adoption Bridge (cosine-similarity matcher), My Pets, Pet Detail, and Community Welfare. Includes role-based scan results (Civilian/Vet/Admin) controlled by a global role switcher in the top nav. Uses in-memory seed data — no backend wired up.
