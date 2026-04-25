@@ -1,31 +1,27 @@
-kind = "web"
+kind = "mobile"
 previewPath = "/"
 title = "PawsLink"
 version = "1.0.0"
 id = "artifacts/pawslink"
-router = "path"
+router = "expo-domain"
 
 [[integratedSkills]]
-name = "react-vite"
+name = "expo"
 version = "1.0.0"
 
 [[services]]
-name = "web"
+ensurePreviewReachable = "/status"
+name = "expo"
 paths = [ "/" ]
-localPort = 22983
+localPort = 22197
 
 [services.development]
 run = "pnpm --filter @workspace/pawslink run dev"
 
 [services.production]
 build = [ "pnpm", "--filter", "@workspace/pawslink", "run", "build" ]
-publicDir = "artifacts/pawslink/dist/public"
-serve = "static"
-
-[[services.production.rewrites]]
-from = "/*"
-to = "/index.html"
+run = [ "pnpm", "--filter", "@workspace/pawslink", "run", "serve" ]
 
 [services.env]
-PORT = "22983"
+PORT = "22197"
 BASE_PATH = "/"

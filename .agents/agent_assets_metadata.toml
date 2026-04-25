@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "_3njFWZaKyqs-tBBmuvaT"
+uri = "file://artifacts/pawslink/assets/images/icon.png"
+type = "image"
+title = "pawslink app icon"
